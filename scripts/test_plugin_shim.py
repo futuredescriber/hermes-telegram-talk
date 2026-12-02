@@ -149,15 +149,33 @@ class ShimTests(unittest.TestCase):
         fake_scope.get_secret = lambda name, default=None: scoped.get(name, default)
         fake_agent.secret_scope = fake_scope
 
-        stale_env = {
+        fake_constants = types.ModuleType("hermes_constants")
+        fake_constants.get_hermes_home = lambda: Path("/srv/hermes/profiles/work")
+
+        parent_env = {
             "TALK_OWNER_ID": "111111111",
             "TELEGRAM_BOT_TOKEN": "stale-parent-bot-token",
             "OPENAI_API_KEY": "stale-parent-openai-key",
-            "PATH": os.environ.get("PATH", ""),
+            "HERMES_HOME": "/stale/hermes-home",
+            "AWS_SECRET_ACCESS_KEY": "unrelated-aws-secret",
+            "UNRELATED_SECRET": "must-not-leak",
+            "PATH": "/usr/local/bin:/usr/bin",
+            "HOME": "/home/you",
+            "LANG": "en_US.UTF-8",
+            "LC_CTYPE": "UTF-8",
+            "TZ": "UTC",
+            "TMPDIR": "/tmp",
         }
         out = io.StringIO()
-        with mock.patch.dict(sys.modules, {"agent": fake_agent, "agent.secret_scope": fake_scope}), \
-                mock.patch.dict(os.environ, stale_env, clear=True), \
+        with mock.patch.dict(
+            sys.modules,
+            {
+                "agent": fake_agent,
+                "agent.secret_scope": fake_scope,
+                "hermes_constants": fake_constants,
+            },
+        ), \
+                mock.patch.dict(os.environ, parent_env, clear=True), \
                 mock.patch.object(shim, "find_node", return_value="/opt/node/bin/node"), \
                 mock.patch.object(shim, "node_major", return_value=24), \
                 mock.patch.object(shim.subprocess, "run") as run:
@@ -170,12 +188,34 @@ class ShimTests(unittest.TestCase):
         self.assertIn("env TELEGRAM_BOT_TOKEN: set", text)
         self.assertNotIn("scoped-bot-token", text)
         self.assertNotIn("stale-parent-bot-token", text)
+        self.assertEqual(child["HERMES_HOME"], "/srv/hermes/profiles/work")
         self.assertEqual(child["TELEGRAM_BOT_TOKEN"], "scoped-bot-token")
         self.assertEqual(child["API_SERVER_KEY"], "scoped-api-key")
         self.assertEqual(child["VOICE_TOOLS_OPENAI_KEY"], "scoped-openai-key")
+        self.assertEqual(child["PATH"], "/usr/local/bin:/usr/bin")
+        self.assertEqual(child["HOME"], "/home/you")
+        self.assertEqual(child["LANG"], "en_US.UTF-8")
+        self.assertEqual(child["LC_CTYPE"], "UTF-8")
+        self.assertEqual(child["TZ"], "UTC")
+        self.assertEqual(child["TMPDIR"], "/tmp")
         self.assertNotIn("OPENAI_API_KEY", child)
+        self.assertNotIn("AWS_SECRET_ACCESS_KEY", child)
+        self.assertNotIn("UNRELATED_SECRET", child)
+        self.assertEqual(run.call_args.kwargs["env"]["HERMES_HOME"], "/srv/hermes/profiles/work")
         self.assertEqual(run.call_args.kwargs["env"]["TELEGRAM_BOT_TOKEN"], "scoped-bot-token")
-        self.assertNotIn("OPENAI_API_KEY", run.call_args.kwargs["env"])
+        self.assertNotIn("AWS_SECRET_ACCESS_KEY", run.call_args.kwargs["env"])
+        self.assertNotIn("UNRELATED_SECRET", run.call_args.kwargs["env"])
+
+    def test_hermes_home_falls_back_to_env_when_hermes_constants_absent(self):
+        with mock.patch.dict(sys.modules, {"hermes_constants": None}), \
+                mock.patch.dict(
+                    os.environ,
+                    {"HERMES_HOME": "/tmp/custom-hermes-home", "UNRELATED": "nope"},
+                    clear=True,
+                ):
+            child = shim._child_env()
+        self.assertEqual(child["HERMES_HOME"], "/tmp/custom-hermes-home")
+        self.assertNotIn("UNRELATED", child)
 
 
 if __name__ == "__main__":

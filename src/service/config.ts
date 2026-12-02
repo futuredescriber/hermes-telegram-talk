@@ -1,6 +1,8 @@
 // Service configuration: routes, constants, and the validated view of config.toml. Ids and secrets
 // never live in the file: TALK_OWNER_ID and the keys come from the environment, read on demand.
 import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import path from "node:path";
 import { parseToml, type TomlTable } from "./toml.ts";
 
 export const TALK_ROUTE = "/plugins/telegram-talk/";
@@ -12,12 +14,13 @@ export const TALK_INTERRUPT_ROUTE = `${TALK_ROUTE}api/interrupt`;
 export const TALK_TRANSCRIPT_ROUTE = `${TALK_ROUTE}api/transcript`;
 export const TALK_REFRESH_ROUTE = `${TALK_ROUTE}api/refresh`;
 export const TALK_END_ROUTE = `${TALK_ROUTE}api/end`;
-export const TALK_VERSION = "0.1.1";
+export const TALK_VERSION = "0.1.2";
 // Health contract the menu installer checks before writing a button (the `x-telegram-talk` header
 // and `version: 2` in the health payload). It is not the release version.
 export const TALK_HEALTH_MARKER = "v2";
 export const ALLOWED_LIVE_HOST = "api.openai.com";
 export const ALLOWED_TELEGRAM_API_HOST = "api.telegram.org";
+const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "::1", "[::1]"]);
 export const DEFAULT_PORT = 18790;
 export const LISTEN_HOST = "127.0.0.1";
 
@@ -177,7 +180,8 @@ export function validateOwnerId(raw: unknown): string {
 /** Build the config from a parsed TOML table plus the identifying env values (ids live in env only). */
 export function resolveTalkConfig(table: TomlTable, env: NodeJS.ProcessEnv): TalkConfig {
   const ownerId = validateOwnerId(env.TALK_OWNER_ID);
-  const home = env.HOME ?? "";
+  const hermesHome = (env.HERMES_HOME ?? "").trim() || path.join((env.HOME ?? "").trim() || homedir(), ".hermes");
+  const defaultDataDir = path.join(hermesHome, "plugin-data", "hermes-telegram-talk");
   const mini = publicUrl(table.mini_app_url, "mini_app_url");
   if (mini.pathname !== TALK_ROUTE) throw new Error(`mini_app_url path must be ${TALK_ROUTE}`);
   const app = section(table, "app");
@@ -194,7 +198,13 @@ export function resolveTalkConfig(table: TomlTable, env: NodeJS.ProcessEnv): Tal
   } catch {
     throw new Error("invalid hermes.base_url");
   }
-  if (!["http:", "https:"].includes(hermesBase.protocol) || hermesBase.username || hermesBase.password || hermesBase.search || hermesBase.hash) {
+  if (
+    (hermesBase.protocol !== "https:" && !(hermesBase.protocol === "http:" && LOOPBACK_HOSTS.has(hermesBase.hostname))) ||
+    hermesBase.username ||
+    hermesBase.password ||
+    hermesBase.search ||
+    hermesBase.hash
+  ) {
     throw new Error("invalid hermes.base_url");
   }
   const sessionId = text(hermes.session_id, "telegram-talk", "hermes.session_id");
@@ -246,7 +256,7 @@ export function resolveTalkConfig(table: TomlTable, env: NodeJS.ProcessEnv): Tal
     ownerId,
     miniAppUrl: mini.href,
     miniAppOrigin: mini.origin,
-    stateDir: text(table.state_dir, `${home}/.hermes/telegram-talk`, "state_dir"),
+    stateDir: text(table.state_dir, defaultDataDir, "state_dir"),
     authMaxAgeSeconds: integer(auth.max_age_seconds, 300, 30, 600, "auth.max_age_seconds"),
     authFutureSkewSeconds: integer(auth.future_skew_seconds, 30, 0, 60, "auth.future_skew_seconds"),
     failedAuthWindowMs: integer(auth.failed_window_ms, 300_000, 10_000, 3_600_000, "auth.failed_window_ms"),
@@ -258,7 +268,7 @@ export function resolveTalkConfig(table: TomlTable, env: NodeJS.ProcessEnv): Tal
       ownerName: displayName(app.owner_name, "Owner", "app.owner_name"),
     },
     transcripts: {
-      dir: text(transcripts.dir, `${home}/.hermes/telegram-talk/transcripts`, "transcripts.dir"),
+      dir: text(transcripts.dir, path.join(defaultDataDir, "transcripts"), "transcripts.dir"),
       timeZone: validateTimeZone(transcripts.time_zone ?? "UTC"),
     },
     hermes: {

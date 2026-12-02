@@ -20,6 +20,7 @@ REQUIRED_ENV = ("TALK_OWNER_ID", "TELEGRAM_BOT_TOKEN", "API_SERVER_KEY")
 OPENAI_ENV = ("VOICE_TOOLS_OPENAI_KEY", "OPENAI_API_KEY")
 SCOPED_OPTIONAL_ENV = ("TALK_PORT", "TALK_CONFIG")
 OPTIONAL_ENV = (*SCOPED_OPTIONAL_ENV, "TALK_NODE")
+_CHILD_PASSTHROUGH_EXACT = ("PATH", "HOME", "LANG", "TZ", "TMPDIR", "SYSTEMROOT")
 
 
 def _get_env(name: str) -> str:
@@ -32,15 +33,32 @@ def _get_env(name: str) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
+def _get_hermes_home() -> str:
+    """Resolve the active Hermes profile home via hermes_constants when available."""
+    try:
+        from hermes_constants import get_hermes_home
+    except ImportError:
+        return os.environ.get("HERMES_HOME", "").strip()
+    return str(get_hermes_home())
+
+
 def _child_env() -> dict[str, str]:
-    """Build the Node child environment from Hermes's active profile secret scope."""
-    env = dict(os.environ)
+    """Build a minimal Node child environment with active-profile HERMES_HOME and secrets."""
+    env: dict[str, str] = {}
+    for name in _CHILD_PASSTHROUGH_EXACT:
+        value = os.environ.get(name)
+        if value:
+            env[name] = value
+    for name, value in os.environ.items():
+        if name.startswith("LC_") and value:
+            env[name] = value
+    hermes_home = _get_hermes_home()
+    if hermes_home:
+        env["HERMES_HOME"] = hermes_home
     for name in (*REQUIRED_ENV, *OPENAI_ENV, *SCOPED_OPTIONAL_ENV):
         value = _get_env(name)
         if value:
             env[name] = value
-        else:
-            env.pop(name, None)
     return env
 
 

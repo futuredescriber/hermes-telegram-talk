@@ -19,11 +19,17 @@ describe("resolveTalkConfig", () => {
     assert.equal(config.live.model, "gpt-live-1");
     assert.equal(config.live.voice, "marin");
     assert.equal(config.authMaxAgeSeconds, 300);
-    assert.equal(config.stateDir, "/home/you/.hermes/telegram-talk");
+    assert.equal(config.stateDir, "/home/you/.hermes/plugin-data/hermes-telegram-talk");
     assert.equal(config.talkTokenTtlMs, 2 * 3_600_000, "a long call must not out-live the launch token");
-    assert.deepEqual(config.transcripts, { dir: "/home/you/.hermes/telegram-talk/transcripts", timeZone: "UTC" });
+    assert.deepEqual(config.transcripts, { dir: "/home/you/.hermes/plugin-data/hermes-telegram-talk/transcripts", timeZone: "UTC" });
     assert.equal(resolve({ transcripts: { dir: "/x/y" } }).transcripts.dir, "/x/y");
-    assert.equal(TALK_VERSION, "0.1.1");
+    const profiled = resolveTalkConfig(
+      { mini_app_url: url } as never,
+      { TALK_OWNER_ID: OWNER_ID, HOME: "/home/you", HERMES_HOME: "/srv/hermes/profiles/work" },
+    );
+    assert.equal(profiled.stateDir, "/srv/hermes/profiles/work/plugin-data/hermes-telegram-talk");
+    assert.equal(profiled.transcripts.dir, "/srv/hermes/profiles/work/plugin-data/hermes-telegram-talk/transcripts");
+    assert.equal(TALK_VERSION, "0.1.2");
   });
 
   it("reads hermes.model and hermes.effort (unset = Hermes defaults) and rejects bad values", () => {
@@ -44,6 +50,14 @@ describe("resolveTalkConfig", () => {
     assert.throws(() => resolve({ hermes: { session_id: "a b" } }), /hermes.session_id/u);
     assert.throws(() => resolve({ hermes: { base_url: "http://user:pass@localhost:8642" } }), /hermes.base_url/u);
     assert.throws(() => resolve({ hermes: { base_url: "not a url" } }), /hermes.base_url/u);
+    assert.throws(() => resolve({ hermes: { base_url: "http://198.51.100.5:8642" } }), /hermes.base_url/u);
+    assert.throws(() => resolve({ hermes: { base_url: "http://hermes.example.com" } }), /hermes.base_url/u);
+    assert.throws(() => resolve({ hermes: { base_url: "http://localhost.evil.example:8642" } }), /hermes.base_url/u);
+    assert.throws(() => resolve({ hermes: { base_url: "http://0.0.0.0:8642" } }), /hermes.base_url/u);
+    assert.equal(resolve({ hermes: { base_url: "http://127.0.0.1:8642" } }).hermes.baseUrl, "http://127.0.0.1:8642");
+    assert.equal(resolve({ hermes: { base_url: "http://localhost:8642" } }).hermes.baseUrl, "http://localhost:8642");
+    assert.equal(resolve({ hermes: { base_url: "http://[::1]:8642" } }).hermes.baseUrl, "http://[::1]:8642");
+    assert.equal(resolve({ hermes: { base_url: "https://hermes.example.com" } }).hermes.baseUrl, "https://hermes.example.com");
     assert.throws(() => resolve({ live: { base_url: "https://user:pass" + "@api.openai.com/v1" } }), /live.base_url/u);
     assert.throws(() => resolve({ live: { base_url: "https://evil.example/v1" } }), /live.base_url/u);
     assert.throws(() => resolve({ live: { base_url: "https://api.openai.com.evil.example/v1" } }), /live.base_url/u);

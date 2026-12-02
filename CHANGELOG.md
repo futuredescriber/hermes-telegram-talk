@@ -6,6 +6,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-02
+
+### Security
+
+- Scoped default plugin data paths to the active Hermes profile: `__init__.py`
+  forwards `HERMES_HOME` via `hermes_constants.get_hermes_home()`, and
+  `src/service/config.ts` defaults `state_dir` and `transcripts.dir` to
+  `${HERMES_HOME:-$HOME/.hermes}/plugin-data/hermes-telegram-talk[/transcripts]`.
+- Minimized the Node subprocess environment in `__init__.py` (`_child_env`) to
+  an explicit allowlist (`PATH`, `HOME`, `HERMES_HOME`, `LANG`, `LC_*`, `TZ`,
+  `TMPDIR`, `SYSTEMROOT`) plus declared plugin variables resolved through
+  `agent.secret_scope`, preventing unrelated parent env vars from leaking to
+  Node.
+- Restricted plain `http:` for `hermes.base_url` to loopback hosts
+  (`127.0.0.1`, `localhost`, `::1`); non-loopback `api_server` URLs must use
+  `https:` so `API_SERVER_KEY` is never sent in cleartext over the network.
+
 ## [0.1.1] - 2026-12-02
 
 ### Security
@@ -55,6 +72,7 @@ First public release.
   `agent.secret_scope` and adding `hermes telegram-talk menu|serve|doctor`,
   and the `telegram-talk` skill.
 
-[Unreleased]: https://github.com/futuredescriber/hermes-telegram-talk/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/futuredescriber/hermes-telegram-talk/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/futuredescriber/hermes-telegram-talk/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/futuredescriber/hermes-telegram-talk/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/futuredescriber/hermes-telegram-talk/releases/tag/v0.1.0

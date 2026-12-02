@@ -12,8 +12,8 @@
 # forwarding this path to it. The path must be /plugins/telegram-talk/.
 mini_app_url = "https://talk.example.com/plugins/telegram-talk/"
 
-# Replay-guard state (0600 file). Default: $HOME/.hermes/telegram-talk
-# state_dir = "/home/you/.hermes/telegram-talk"
+# Replay-guard state (0600 file). Default: ${HERMES_HOME:-$HOME/.hermes}/plugin-data/hermes-telegram-talk
+# state_dir = "/home/you/.hermes/plugin-data/hermes-telegram-talk"
 
 [app]
 # Display names: transcript speaker labels and the voice persona ("You are the voice of …").
@@ -22,8 +22,8 @@ mini_app_url = "https://talk.example.com/plugins/telegram-talk/"
 
 [transcripts]
 # Full call transcripts: one Markdown file per call (YYYY-MM-DD-HHMMSS-talk.md), 0600 in a 0700 dir.
-# Default dir: $HOME/.hermes/telegram-talk/transcripts
-# dir = "/home/you/.hermes/telegram-talk/transcripts"
+# Default dir: ${HERMES_HOME:-$HOME/.hermes}/plugin-data/hermes-telegram-talk/transcripts
+# dir = "/home/you/.hermes/plugin-data/hermes-telegram-talk/transcripts"
 # IANA zone for file names, clock times, call titles and the voice's "today is" line.
 # time_zone = "UTC"              # e.g. "Europe/Berlin", "America/New_York"
 
@@ -39,7 +39,7 @@ failed_max_attempts = 10
 talk_token_ttl_ms = 7200000
 
 [hermes]
-# Hermes api_server (loopback).
+# Hermes api_server (plain http:// is restricted to loopback; use https:// for remote hosts).
 base_url = "http://127.0.0.1:8642"
 # Base session id: each call gets its own session `<session_id>-<callId>` (created on first use).
 session_id = "telegram-talk"
@@ -75,7 +75,7 @@ about = """
 # once per call, src/service/brief.ts). Always: the voice-turn note and call guidance. When enabled,
 # also an operator-supplied Markdown file and the end of the last few other calls. Defaults shown.
 # enabled = false
-# file = "/home/you/.hermes/telegram-talk/BRIEF.md"   # anything you keep current (by hand or a cron)
+# file = "/home/you/.hermes/plugin-data/hermes-telegram-talk/BRIEF.md"   # anything you keep current (by hand or a cron)
 # file_max_chars = 12000
 # stale_after_hours = 36      # past this the brief states the file's age
 # recent_calls = 2            # 0-5 other calls, newest, the end of each
