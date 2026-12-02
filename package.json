@@ -1,6 +1,6 @@
 {
   "name": "hermes-telegram-talk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Owner-only Telegram Mini App voice surface for Hermes Agent.",
   "private": true,
   "type": "module",

@@ -1,7 +1,7 @@
 // Single-use Telegram launches. Holds: a verified initData digest is accepted once within its
 // lifetime, also across a restart (seen digests live in a 0600 JSON file, written by atomic
-// rename). A write failure fails closed: consume → false, the launch is rejected. A missing,
-// unreadable or corrupt state file is read as empty (see README, Limitations).
+// rename). Only a genuinely absent state file (ENOENT) starts empty; any read, parse, schema, or
+// write failure fails closed (consume → false) without overwriting the existing file.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -11,18 +11,30 @@ type Store = Record<string, number>; // digest → expiresAtMs
 
 const MAX_ENTRIES = 10_000;
 
+function isEnoent(error: unknown): boolean {
+  return Boolean(error && typeof error === "object" && (error as { code?: unknown }).code === "ENOENT");
+}
+
 function load(file: string): Store {
+  let raw: string;
   try {
-    const parsed = JSON.parse(readFileSync(file, "utf8")) as unknown;
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-    const store: Store = {};
-    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
-      if (/^[0-9a-f]{64}$/u.test(key) && typeof value === "number") store[key] = value;
-    }
-    return store;
-  } catch {
-    return {};
+    raw = readFileSync(file, "utf8");
+  } catch (error) {
+    if (isEnoent(error)) return Object.create(null) as Store;
+    throw error;
   }
+  const parsed = JSON.parse(raw) as unknown;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("invalid_replay_state");
+  }
+  const store = Object.create(null) as Store;
+  for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+    if (!/^[0-9a-f]{64}$/u.test(key) || typeof value !== "number" || !Number.isFinite(value)) {
+      throw new Error("invalid_replay_state");
+    }
+    store[key] = value;
+  }
+  return store;
 }
 
 function persist(file: string, store: Store): void {
@@ -37,9 +49,14 @@ export function createTelegramInitDataReplayGuard(ttlMs: number, stateDir: strin
   return {
     consume: async (digest, nowMs = Date.now()) => {
       if (!/^[0-9a-f]{64}$/u.test(digest)) return false;
-      const store = load(file);
+      let store: Store;
+      try {
+        store = load(file);
+      } catch {
+        return false;
+      }
       for (const [key, expiresAt] of Object.entries(store)) if (expiresAt <= nowMs) delete store[key];
-      if (digest in store) return false;
+      if (Object.hasOwn(store, digest)) return false;
       store[digest] = nowMs + ttlMs;
       const keys = Object.keys(store);
       if (keys.length > MAX_ENTRIES) {

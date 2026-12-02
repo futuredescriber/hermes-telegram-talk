@@ -56,6 +56,7 @@ background_timeout_ms = 900000
 
 [live]
 # OpenAI GPT-Live with client delegation; billed per minute on the API key.
+# Host is restricted to api.openai.com over HTTPS.
 base_url = "https://api.openai.com/v1"
 model = "gpt-live-1"
 voice = "marin"
@@ -91,4 +92,5 @@ about = """
 # tail_chars = 3000           # the end of the transcript that rides along with the wrap-up turn
 
 [telegram]
+# Host is restricted to api.telegram.org over HTTPS.
 api_root = "https://api.telegram.org"

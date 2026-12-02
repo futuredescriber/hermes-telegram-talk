@@ -23,7 +23,7 @@ describe("resolveTalkConfig", () => {
     assert.equal(config.talkTokenTtlMs, 2 * 3_600_000, "a long call must not out-live the launch token");
     assert.deepEqual(config.transcripts, { dir: "/home/you/.hermes/telegram-talk/transcripts", timeZone: "UTC" });
     assert.equal(resolve({ transcripts: { dir: "/x/y" } }).transcripts.dir, "/x/y");
-    assert.equal(TALK_VERSION, "0.1.0");
+    assert.equal(TALK_VERSION, "0.1.1");
   });
 
   it("reads hermes.model and hermes.effort (unset = Hermes defaults) and rejects bad values", () => {
@@ -43,9 +43,22 @@ describe("resolveTalkConfig", () => {
     assert.throws(() => resolve({ auth: { max_age_seconds: 5 } }), /auth.max_age_seconds/u);
     assert.throws(() => resolve({ hermes: { session_id: "a b" } }), /hermes.session_id/u);
     assert.throws(() => resolve({ hermes: { base_url: "http://user:pass@localhost:8642" } }), /hermes.base_url/u);
-    assert.throws(() => resolve({ live: { base_url: "https://user:pass@localhost/v1" } }), /live.base_url/u);
+    assert.throws(() => resolve({ hermes: { base_url: "not a url" } }), /hermes.base_url/u);
+    assert.throws(() => resolve({ live: { base_url: "https://user:pass" + "@api.openai.com/v1" } }), /live.base_url/u);
+    assert.throws(() => resolve({ live: { base_url: "https://evil.example/v1" } }), /live.base_url/u);
+    assert.throws(() => resolve({ live: { base_url: "https://api.openai.com.evil.example/v1" } }), /live.base_url/u);
+    assert.throws(() => resolve({ live: { base_url: "https://api.openai.com:8443/v1" } }), /live.base_url/u);
+    assert.throws(() => resolve({ live: { base_url: "http://api.openai.com/v1" } }), /live.base_url/u);
+    assert.throws(() => resolve({ live: { base_url: "https://api.openai.com/v1?x=1" } }), /live.base_url/u);
     assert.throws(() => resolve({ telegram: { api_root: "https://not a url" } }), /telegram.api_root/u);
-    assert.throws(() => resolve({ telegram: { api_root: "https://user:pass@localhost" } }), /telegram.api_root/u);
+    assert.throws(() => resolve({ telegram: { api_root: "https://user:pass" + "@api.telegram.org" } }), /telegram.api_root/u);
+    assert.throws(() => resolve({ telegram: { api_root: "https://evil.example" } }), /telegram.api_root/u);
+    assert.throws(() => resolve({ telegram: { api_root: "https://api.telegram.org.evil.example" } }), /telegram.api_root/u);
+    assert.throws(() => resolve({ telegram: { api_root: "https://api.telegram.org:8443" } }), /telegram.api_root/u);
+    assert.throws(() => resolve({ telegram: { api_root: "http://api.telegram.org" } }), /telegram.api_root/u);
+    assert.throws(() => resolve({ telegram: { api_root: "https://api.telegram.org?x=1" } }), /telegram.api_root/u);
+    assert.equal(resolve({ live: { base_url: "https://api.openai.com/v1/" } }).live.baseUrl, "https://api.openai.com/v1");
+    assert.equal(resolve({ telegram: { api_root: "https://api.telegram.org/" } }).telegramApiRoot, "https://api.telegram.org");
   });
 
   it("has no subscription voice route: the old live.route keys are simply not read", () => {
@@ -126,10 +139,11 @@ describe("shipped examples", () => {
     assert.equal(config.talkTokenTtlMs, 7_200_000);
   });
 
-  it("package.json, plugin.yaml and the service agree on the version", () => {
+  it("package.json, plugin.yaml, SKILL.md and the service agree on the version", () => {
     const pkg = JSON.parse(shipped("package.json")) as { version: string };
     assert.equal(pkg.version, TALK_VERSION);
     assert.ok(shipped("plugin.yaml").split("\n").includes(`version: ${TALK_VERSION}`));
+    assert.ok(shipped("skills/telegram-talk/SKILL.md").split("\n").includes(`version: ${TALK_VERSION}`));
   });
 
   it(".env.example names every variable plugin.yaml declares", () => {

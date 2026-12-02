@@ -12,10 +12,12 @@ export const TALK_INTERRUPT_ROUTE = `${TALK_ROUTE}api/interrupt`;
 export const TALK_TRANSCRIPT_ROUTE = `${TALK_ROUTE}api/transcript`;
 export const TALK_REFRESH_ROUTE = `${TALK_ROUTE}api/refresh`;
 export const TALK_END_ROUTE = `${TALK_ROUTE}api/end`;
-export const TALK_VERSION = "0.1.0";
+export const TALK_VERSION = "0.1.1";
 // Health contract the menu installer checks before writing a button (the `x-telegram-talk` header
 // and `version: 2` in the health payload). It is not the release version.
 export const TALK_HEALTH_MARKER = "v2";
+export const ALLOWED_LIVE_HOST = "api.openai.com";
+export const ALLOWED_TELEGRAM_API_HOST = "api.telegram.org";
 export const DEFAULT_PORT = 18790;
 export const LISTEN_HOST = "127.0.0.1";
 
@@ -186,14 +188,32 @@ export function resolveTalkConfig(table: TomlTable, env: NodeJS.ProcessEnv): Tal
   const telegram = section(table, "telegram");
   const brief = section(table, "brief");
   const wrapup = section(table, "wrapup");
-  const hermesBase = new URL(text(hermes.base_url, "http://127.0.0.1:8642", "hermes.base_url"));
+  let hermesBase: URL;
+  try {
+    hermesBase = new URL(text(hermes.base_url, "http://127.0.0.1:8642", "hermes.base_url"));
+  } catch {
+    throw new Error("invalid hermes.base_url");
+  }
   if (!["http:", "https:"].includes(hermesBase.protocol) || hermesBase.username || hermesBase.password || hermesBase.search || hermesBase.hash) {
     throw new Error("invalid hermes.base_url");
   }
   const sessionId = text(hermes.session_id, "telegram-talk", "hermes.session_id");
   if (!/^[A-Za-z0-9._-]{1,64}$/u.test(sessionId)) throw new Error("invalid hermes.session_id");
-  const liveBase = new URL(text(live.base_url, "https://api.openai.com/v1", "live.base_url"));
-  if (liveBase.protocol !== "https:" || liveBase.username || liveBase.password || liveBase.search || liveBase.hash) {
+  let liveBase: URL;
+  try {
+    liveBase = new URL(text(live.base_url, "https://api.openai.com/v1", "live.base_url"));
+  } catch {
+    throw new Error("invalid live.base_url");
+  }
+  if (
+    liveBase.protocol !== "https:" ||
+    liveBase.hostname !== ALLOWED_LIVE_HOST ||
+    liveBase.port !== "" ||
+    liveBase.username ||
+    liveBase.password ||
+    liveBase.search ||
+    liveBase.hash
+  ) {
     throw new Error("invalid live.base_url");
   }
   const voice = text(live.voice, "marin", "live.voice");
@@ -204,7 +224,15 @@ export function resolveTalkConfig(table: TomlTable, env: NodeJS.ProcessEnv): Tal
   } catch {
     throw new Error("invalid telegram.api_root");
   }
-  if (apiRootUrl.protocol !== "https:" || apiRootUrl.username || apiRootUrl.password || apiRootUrl.search || apiRootUrl.hash) {
+  if (
+    apiRootUrl.protocol !== "https:" ||
+    apiRootUrl.hostname !== ALLOWED_TELEGRAM_API_HOST ||
+    apiRootUrl.port !== "" ||
+    apiRootUrl.username ||
+    apiRootUrl.password ||
+    apiRootUrl.search ||
+    apiRootUrl.hash
+  ) {
     throw new Error("invalid telegram.api_root");
   }
   const apiRoot = apiRootUrl.href;

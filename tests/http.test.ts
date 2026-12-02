@@ -1,7 +1,7 @@
 // The handler is exercised through a real loopback server so headers, bodies and SSE framing are
 // the ones a browser would see.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -196,6 +196,35 @@ describe("Telegram Talk HTTP handler", () => {
       assert.equal((await attempt()).status, 429);
     } finally {
       limited.close();
+    }
+  });
+
+  it("exchange: fails closed without clobbering state when the replay file is corrupt", async () => {
+    const corruptStateDir = tempDir("corrupt-replay-");
+    const replayFile = path.join(corruptStateDir, "init-data-replay.json");
+    writeFileSync(replayFile, "{not-json", { mode: 0o600 });
+    const corruptLogs: string[] = [];
+    const corruptConfig = fixtureConfig({ state_dir: corruptStateDir });
+    const handlerWithFileReplay = createTalkHttpHandler(corruptConfig, {
+      botToken: BOT_TOKEN,
+      delegator: fake.delegator,
+      log: (line) => corruptLogs.push(line),
+    });
+    const corruptServer = createServer((req, res) => void handlerWithFileReplay(req, res));
+    await new Promise<void>((resolve) => corruptServer.listen(0, "127.0.0.1", resolve));
+    try {
+      const url = `http://127.0.0.1:${(corruptServer.address() as { port: number }).port}${TALK_ROUTE}api/exchange`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: corruptConfig.miniAppOrigin },
+        body: JSON.stringify({ initData: signedInitData(ownerFields()) }),
+      });
+      assert.equal(response.status, 401);
+      assert.deepEqual(await response.json(), { error: "authentication_failed" });
+      assert.ok(corruptLogs.includes("exchange rejected stage=replay reason=replay_rejected"));
+      assert.equal(readFileSync(replayFile, "utf8"), "{not-json");
+    } finally {
+      corruptServer.close();
     }
   });
 

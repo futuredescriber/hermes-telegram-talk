@@ -15,7 +15,8 @@ The service is built for exactly one owner. Before any call can start:
 - Telegram `initData` must carry a valid HMAC signature from the bot token, be
   fresh (bounded age and clock skew) and name the configured owner id.
 - A replay guard accepts each signed launch once, also across restarts, and
-  fails closed if its state file cannot be written.
+  fails closed if its state file is unreadable, corrupt, or cannot be written
+  (only a genuinely absent file starts empty).
 - A short-lived launch token (random, in memory only, one active at a time),
   not the raw `initData`, authorizes later requests and is renewed during long
   calls.

@@ -6,6 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-02
+
+### Security
+
+- Constrained credential-bearing service URLs in `src/service/config.ts`:
+  `live.base_url` is restricted to `https://api.openai.com` and
+  `telegram.api_root` is restricted to `https://api.telegram.org` (default
+  port only, no credentials/query/hash); arbitrary third-party hosts are
+  rejected at config load.
+- Made the `initData` replay guard (`src/gate/replay-guard.ts`) fail closed on
+  all read, parse, and schema validation errors (unreadable files, directory
+  paths, corrupt/truncated JSON, non-object JSON, or malformed entries)
+  without overwriting the existing state file; only a genuinely absent
+  (`ENOENT`) file starts empty.
+- Clarified network disclosures in `README.md` to cover credential-bearing
+  destinations and the menu installer's unauthenticated `GET` health checks to
+  `<mini_app_url>` and `<mini_app_origin>/plugins/telegram-talk/health`.
+
 ## [0.1.0] - 2026-12-01
 
 First public release.
@@ -37,5 +55,6 @@ First public release.
   `agent.secret_scope` and adding `hermes telegram-talk menu|serve|doctor`,
   and the `telegram-talk` skill.
 
-[Unreleased]: https://github.com/futuredescriber/hermes-telegram-talk/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/futuredescriber/hermes-telegram-talk/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/futuredescriber/hermes-telegram-talk/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/futuredescriber/hermes-telegram-talk/releases/tag/v0.1.0

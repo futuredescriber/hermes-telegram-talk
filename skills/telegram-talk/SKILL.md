@@ -1,7 +1,7 @@
 ---
 name: telegram-talk
 description: "Use when answering a turn delegated from a Telegram Talk voice call, or picking up work from a call in the chat."
-version: 0.1.0
+version: 0.1.1
 metadata:
   hermes:
     tags: [Talk, Voice, Telegram, Mini-App]

@@ -187,7 +187,7 @@ Any failure from step 5 on counts toward the limiter and is logged with only the
 ### What fails closed
 
 - **Startup:** a missing or malformed `TALK_OWNER_ID`, a missing `TELEGRAM_BOT_TOKEN`, a `mini_app_url` that is not HTTPS or not at `/plugins/telegram-talk/`, or any out-of-range config value stops the service (`src/service/config.ts`, `server.ts`).
-- **Replay state:** if the state file cannot be written, the launch is rejected.
+- **Replay state:** if the state file cannot be read, parsed, validated, or written, the launch is rejected without overwriting the file (only a genuinely absent `ENOENT` file starts empty).
 - **Keys:** no OpenAI key means `api/session` returns 503 `live_key_missing`; no `API_SERVER_KEY` means every turn ends with `hermes_key_missing`.
 - **The page:** any startup or transport failure, or the 30-second startup deadline, runs one orderly shutdown (`web/talk-state.js`): close the voice session, release the microphone, drop the token, show "close and relaunch". Reloading does not re-authenticate, because launch data is single-use.
 - **The menu button:** `--apply` refuses to write if the public health check fails or if a Talk button exists at the global level, and errors if the readback does not match (`src/menu/menu-service.ts`).
@@ -212,7 +212,8 @@ The service never approves anything and has no route that could. When Hermes emi
 
 ### Disclosures
 
-- **Third-party network calls:** OpenAI realtime voice API (`api.openai.com`, paid per-minute usage; spoken audio and optional `live.about` context go to OpenAI) and Telegram Bot API (`api.telegram.org`, menu button management and owner-chat recaps/background replies), plus the local Hermes `api_server`.
+- **Outbound credential-bearing requests:** credentials go **only** to `https://api.openai.com` (`VOICE_TOOLS_OPENAI_KEY` / `OPENAI_API_KEY` for WebRTC session exchange; spoken audio and optional `live.about` context go to OpenAI, billed per minute), `https://api.telegram.org` (`TELEGRAM_BOT_TOKEN` for owner-scoped menu management and owner-chat recaps/background replies), and the operator-configured `hermes.base_url` (`API_SERVER_KEY`, default `http://127.0.0.1:8642`). Non-official hosts or non-default ports for `live.base_url` (`api.openai.com`) and `telegram.api_root` (`api.telegram.org`) are rejected at config load.
+- **Menu installer health checks:** before installing the button, `hermes telegram-talk menu --apply` sends two unauthenticated `GET` requests (`redirect: "manual"`) to the configured `mini_app_url` origin (`GET <mini_app_url>` and `GET <mini_app_origin>/plugins/telegram-talk/health`), or to loopback when `--via-loopback` is passed.
 - **Subprocess and long-running service:** `hermes telegram-talk menu|serve` spawns Node (`>= 24`) to run the menu CLI or the loopback HTTP server (`127.0.0.1:18790` by default).
 - **File access:** reads `config.toml` and, only when `[brief] enabled = true`, an operator-configured brief file; writes owner-only (`0600`) replay state and per-call transcripts.
 - **Credentials:** declared env vars are read through Hermes's active profile secret scope (`agent.secret_scope.get_secret`) in `__init__.py` and from the process environment in Node; none are stored in `config.toml`.
@@ -237,7 +238,7 @@ The service never approves anything and has no route that could. When Hermes emi
 - **In-memory state is lost on restart:** the launch token, limiter counts, the transcript store's call-to-file map and seen ids (a batch for a pre-restart call starts a new file), idle timers and the record of which calls need a wrap-up. Shutdown interrupts running and background turns. Only the replay guard persists.
 - **The limiter trusts the proxy.** Behind a loopback proxy it keys on the first `X-Forwarded-For` entry; a proxy that appends rather than overwrites lets a client choose that value. The examples in [deploy/README.md](deploy/README.md) overwrite it.
 - **The origin check is a browser control.** It stops cross-site requests from browsers; non-browser clients still need a valid launch token.
-- **The replay guard treats an unreadable state file as empty.** Write failures fail closed; a corrupt or deleted file forgets earlier launches.
+- **The replay guard fails closed on corrupt or unreadable state.** Only a genuinely absent state file (`ENOENT`) starts empty; an unreadable, truncated, or malformed `init-data-replay.json` rejects launches without overwriting the file (a deleted file forgets earlier launches).
 - **The transcript is not tamper-evident.** Spoken lines are reported by the page; there is no hashing or signing. Approval prompts and tool calls are not written to it (they live in Hermes).
 - **`api/interrupt` exists but the shipped Mini App does not call it.**
 - **Test coverage:** the suite and the demo use injected fakes only. They do not exercise real Telegram, OpenAI or Hermes, real devices, Telegram webviews, WebRTC or the DOM code in `web/app.js`; browser-side tests cover the helpers in `web/call-support.js`, `web/talk-state.js`, `web/accent-theme.js` and `web/waveform-visualizer.js`.
