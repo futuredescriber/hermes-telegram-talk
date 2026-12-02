@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Talk</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-visualizer="waveform" data-talk-state="idle" data-accent="green">
+    <div id="waveform-atmosphere" class="waveform-atmosphere" aria-hidden="true">
+      <span class="waveform-cloud waveform-cloud-mint"></span>
+      <span class="waveform-cloud waveform-cloud-emerald"></span>
+      <span class="waveform-cloud waveform-cloud-lime"></span>
+    </div>
+    <main>
+      <section class="voice-stage">
+        <div id="visualizer-stage" class="visualizer-stage" data-visualizer="waveform">
+          <div id="orb" class="orb" data-state="idle" aria-hidden="true" hidden>
+            <span class="orb-halo"></span>
+            <span class="orb-orbit"></span>
+            <span class="orb-surface"></span>
+            <span class="orb-current"></span>
+            <span class="orb-glass"></span>
+          </div>
+          <canvas id="waveform" class="waveform" aria-hidden="true"></canvas>
+        </div>
+        <p id="status" class="call-status" aria-hidden="true" hidden></p>
+        <section id="relaunch" class="card hidden" role="alert">
+          <p>Close this window, then tap Talk in Telegram to start a fresh call.</p>
+          <button id="retry-talk">Close to retry</button>
+        </section>
+        <section id="audio-recovery" class="card hidden" role="alert">
+          <strong>Audio is paused</strong>
+          <p id="audio-recovery-text">Your phone blocked automatic playback. Tap below to hear the assistant.</p>
+          <button id="resume-audio">Resume audio</button>
+        </section>
+        <div class="controls">
+          <button id="mute" class="mic-button" disabled aria-label="Mute microphone">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm-7-3a1 1 0 0 1 2 0 5 5 0 0 0 10 0 1 1 0 1 1 2 0 7 7 0 0 1-6 6.92V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.08A7 7 0 0 1 5 12Z"
+              />
+            </svg>
+          </button>
+          <button id="end" class="close-button" aria-label="End call and close Talk">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6.7 5.3 12 10.6l5.3-5.3 1.4 1.4-5.3 5.3 5.3 5.3-1.4 1.4-5.3-5.3-5.3 5.3-1.4-1.4 5.3-5.3-5.3-5.3 1.4-1.4Z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div id="accent-picker" class="accent-picker" role="radiogroup" aria-label="Visualizer accent color">
+          <button
+            type="button"
+            class="accent-swatch"
+            data-accent-option="green"
+            role="radio"
+            aria-checked="true"
+            aria-label="Green accent"
+            title="Green"
+          ></button>
+          <button
+            type="button"
+            class="accent-swatch"
+            data-accent-option="cyan"
+            role="radio"
+            aria-checked="false"
+            aria-label="Cyan accent"
+            title="Cyan"
+          ></button>
+          <button
+            type="button"
+            class="accent-swatch"
+            data-accent-option="amber"
+            role="radio"
+            aria-checked="false"
+            aria-label="Amber accent"
+            title="Amber"
+          ></button>
+          <button
+            type="button"
+            class="accent-swatch"
+            data-accent-option="violet"
+            role="radio"
+            aria-checked="false"
+            aria-label="Violet accent"
+            title="Violet"
+          ></button>
+          <button
+            type="button"
+            class="accent-swatch"
+            data-accent-option="coral"
+            role="radio"
+            aria-checked="false"
+            aria-label="Coral accent"
+            title="Coral"
+          ></button>
+          <button
+            type="button"
+            class="accent-swatch"
+            data-accent-option="mono"
+            role="radio"
+            aria-checked="false"
+            aria-label="White accent"
+            title="White"
+          ></button>
+        </div>
+        <a id="show-diagnostics" class="diagnostics-link" href="#safe-diagnostics"
+          >Safe diagnostics</a
+        >
+      </section>
+      <details id="transcript-panel" class="transcript-panel">
+        <summary>
+          <span>Transcript</span>
+          <span id="transcript-count" class="count" aria-label="0 transcript lines">0</span>
+        </summary>
+        <section id="transcript" aria-live="polite" aria-label="Live transcript">
+          <p id="transcript-empty" class="empty-state">Your conversation will appear here.</p>
+        </section>
+      </details>
+      <details class="settings-panel">
+        <summary>Settings</summary>
+        <section class="settings-options" aria-label="Talk settings">
+          <label for="voice-select">Voice</label>
+          <select id="voice-select" disabled aria-label="Voice"></select>
+          <label for="visualizer-select">Visualizer</label>
+          <select id="visualizer-select" aria-label="Visualizer">
+            <option value="waveform">Waveform</option>
+            <option value="orb">Orb</option>
+          </select>
+        </section>
+      </details>
+      <details id="safe-diagnostics" class="diagnostics-panel">
+        <summary>Safe diagnostics</summary>
+        <pre id="diagnostics"></pre>
+        <button id="copy-diagnostics" class="secondary">Copy diagnostics</button>
+      </details>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1010 @@
+:root {
+  --talk-neon: #a7ff4f;
+  --listener-mint: #49ffc5;
+  --accent-swatch-ring: #a7ff4f;
+  --accent-bg-glow-1: #123b2c;
+  --accent-bg-glow-2: #173f31;
+  --accent-bg-glow-3: #0d2c24;
+  --accent-bg-base-1: #050b08;
+  --accent-bg-base-2: #07110d;
+  --accent-bg-base-3: #030806;
+  --accent-cloud-1-inner: #49ffc51f;
+  --accent-cloud-1-mid: #35d9a112;
+  --accent-cloud-2-inner: #31db7924;
+  --accent-cloud-2-mid: #1a9f5714;
+  --accent-cloud-3-inner: #a7ff4f1a;
+  --accent-cloud-3-mid: #68f59d10;
+  --accent-stage-glow-1: #31db7952;
+  --accent-stage-glow-2: #1a9f5726;
+  --accent-orb-halo-1: #7affc39c;
+  --accent-orb-halo-2: #20c9789e;
+  --accent-orb-halo-3: #46a87088;
+  --accent-orb-orbit-border: #b9ffcf42;
+  --accent-orb-orbit-inset: #6dff9c1f;
+  --accent-orb-orbit-outer: #65ffad1f;
+  --accent-orb-spec: #c9ffe0;
+  --accent-orb-s1-a: #a8ffd2;
+  --accent-orb-s1-b: #38b978;
+  --accent-orb-s2-a: #79ffd0;
+  --accent-orb-s2-b: #168554;
+  --accent-orb-s3-a: #d6ff91;
+  --accent-orb-s3-b: #42c86e;
+  --accent-orb-c1: #53efae;
+  --accent-orb-c2: #239a67;
+  --accent-orb-c3: #8de66f;
+  --accent-orb-c4: #2dc784;
+  --accent-orb-c5: #d2f37a;
+  --accent-orb-cur-1: #5cffacc7;
+  --accent-orb-cur-2: #c2ff75c9;
+  --accent-orb-ready-1: #62f59ca8;
+  --accent-orb-ready-2: #57c982b5;
+  --accent-orb-ready-3: #2aa86680;
+  --accent-orb-user-1: #69ff9dd9;
+  --accent-orb-user-2: #4bc97dc9;
+  --accent-orb-asst-1: #d8ff9fc9;
+  --accent-orb-asst-2: #52d98ad6;
+  --accent-orb-asst-3: #75ff9d7d;
+  --accent-orb-work-border: #c5ffd4b0;
+  --accent-orb-work-outer: #56df8973;
+  --accent-orb-work-inset: #7cffb34d;
+  color-scheme: dark;
+  font-family:
+    ui-rounded,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Rounded",
+    sans-serif;
+  color: #fbfaff;
+  background: #08070d;
+}
+
+body[data-accent="cyan"] {
+  --talk-neon: #7ef2ff;
+  --listener-mint: #38cfff;
+  --accent-swatch-ring: #7ef2ff;
+  --accent-bg-glow-1: #103242;
+  --accent-bg-glow-2: #13394a;
+  --accent-bg-glow-3: #0b2636;
+  --accent-bg-base-1: #050a0e;
+  --accent-bg-base-2: #071016;
+  --accent-bg-base-3: #03070a;
+  --accent-cloud-1-inner: #38cfff1f;
+  --accent-cloud-1-mid: #28a9d612;
+  --accent-cloud-2-inner: #2ec4f024;
+  --accent-cloud-2-mid: #1686ad14;
+  --accent-cloud-3-inner: #7ef2ff1a;
+  --accent-cloud-3-mid: #4ce8ff10;
+  --accent-stage-glow-1: #2ec4f052;
+  --accent-stage-glow-2: #1686ad26;
+  --accent-orb-halo-1: #7ef2ff9c;
+  --accent-orb-halo-2: #1eb4e09e;
+  --accent-orb-halo-3: #3690b888;
+  --accent-orb-orbit-border: #b8f5ff42;
+  --accent-orb-orbit-inset: #5ce1ff1f;
+  --accent-orb-orbit-outer: #4ce8ff1f;
+  --accent-orb-spec: #cff8ff;
+  --accent-orb-s1-a: #a8f0ff;
+  --accent-orb-s1-b: #2fa5cc;
+  --accent-orb-s2-a: #7ce8ff;
+  --accent-orb-s2-b: #13749c;
+  --accent-orb-s3-a: #b8fbff;
+  --accent-orb-s3-b: #34b8de;
+  --accent-orb-c1: #4ce8ff;
+  --accent-orb-c2: #1d86b0;
+  --accent-orb-c3: #7ef2ff;
+  --accent-orb-c4: #27afd6;
+  --accent-orb-c5: #a8f6ff;
+  --accent-orb-cur-1: #4ce8ffc7;
+  --accent-orb-cur-2: #9cf6ffc9;
+  --accent-orb-ready-1: #52dcffa8;
+  --accent-orb-ready-2: #4ab6d9b5;
+  --accent-orb-ready-3: #2292ba80;
+  --accent-orb-user-1: #5ee6ffd9;
+  --accent-orb-user-2: #3fb8dec9;
+  --accent-orb-asst-1: #c2f8ffc9;
+  --accent-orb-asst-2: #48ccf0d6;
+  --accent-orb-asst-3: #6ceeff7d;
+  --accent-orb-work-border: #c2f7ffb0;
+  --accent-orb-work-outer: #48ccf073;
+  --accent-orb-work-inset: #70eeff4d;
+}
+
+body[data-accent="amber"] {
+  --talk-neon: #ffe066;
+  --listener-mint: #ffaa3b;
+  --accent-swatch-ring: #ffe066;
+  --accent-bg-glow-1: #402e11;
+  --accent-bg-glow-2: #473212;
+  --accent-bg-glow-3: #33220c;
+  --accent-bg-base-1: #0d0a05;
+  --accent-bg-base-2: #140f07;
+  --accent-bg-base-3: #090703;
+  --accent-cloud-1-inner: #ffaa3b1f;
+  --accent-cloud-1-mid: #d9872612;
+  --accent-cloud-2-inner: #f0a82e24;
+  --accent-cloud-2-mid: #ad6f1614;
+  --accent-cloud-3-inner: #ffe0661a;
+  --accent-cloud-3-mid: #ffbe4f10;
+  --accent-stage-glow-1: #f0a82e52;
+  --accent-stage-glow-2: #ad6f1626;
+  --accent-orb-halo-1: #ffd47a9c;
+  --accent-orb-halo-2: #e0911e9e;
+  --accent-orb-halo-3: #b87c3688;
+  --accent-orb-orbit-border: #ffe6b842;
+  --accent-orb-orbit-inset: #ffc8571f;
+  --accent-orb-orbit-outer: #ffbe4f1f;
+  --accent-orb-spec: #fff0cf;
+  --accent-orb-s1-a: #ffe2a8;
+  --accent-orb-s1-b: #cc8b2f;
+  --accent-orb-s2-a: #ffc97c;
+  --accent-orb-s2-b: #9c5f13;
+  --accent-orb-s3-a: #fff0a8;
+  --accent-orb-s3-b: #de9e34;
+  --accent-orb-c1: #ffbe4f;
+  --accent-orb-c2: #b0731d;
+  --accent-orb-c3: #ffe066;
+  --accent-orb-c4: #d69327;
+  --accent-orb-c5: #ffea94;
+  --accent-orb-cur-1: #ffbe4fc7;
+  --accent-orb-cur-2: #ffe88cc9;
+  --accent-orb-ready-1: #ffbe52a8;
+  --accent-orb-ready-2: #d99f4ab5;
+  --accent-orb-ready-3: #ba7c2280;
+  --accent-orb-user-1: #ffc75ed9;
+  --accent-orb-user-2: #de9e3fc9;
+  --accent-orb-asst-1: #ffefb8c9;
+  --accent-orb-asst-2: #f0b548d6;
+  --accent-orb-asst-3: #ffd46c7d;
+  --accent-orb-work-border: #ffecb8b0;
+  --accent-orb-work-outer: #f0b54873;
+  --accent-orb-work-inset: #ffd4704d;
+}
+
+body[data-accent="violet"] {
+  --talk-neon: #d6a6ff;
+  --listener-mint: #9d6bff;
+  --accent-swatch-ring: #d6a6ff;
+  --accent-bg-glow-1: #2b1842;
+  --accent-bg-glow-2: #321b4d;
+  --accent-bg-glow-3: #211236;
+  --accent-bg-base-1: #09060e;
+  --accent-bg-base-2: #0e0916;
+  --accent-bg-base-3: #06040a;
+  --accent-cloud-1-inner: #9d6bff1f;
+  --accent-cloud-1-mid: #7d4ed612;
+  --accent-cloud-2-inner: #a45ef024;
+  --accent-cloud-2-mid: #6b35ad14;
+  --accent-cloud-3-inner: #d6a6ff1a;
+  --accent-cloud-3-mid: #b884ff10;
+  --accent-stage-glow-1: #a45ef052;
+  --accent-stage-glow-2: #6b35ad26;
+  --accent-orb-halo-1: #cca1ff9c;
+  --accent-orb-halo-2: #8c4ae09e;
+  --accent-orb-halo-3: #7a4cb888;
+  --accent-orb-orbit-border: #e0c7ff42;
+  --accent-orb-orbit-inset: #c08cff1f;
+  --accent-orb-orbit-outer: #b884ff1f;
+  --accent-orb-spec: #edd9ff;
+  --accent-orb-s1-a: #dcc2ff;
+  --accent-orb-s1-b: #854acc;
+  --accent-orb-s2-a: #bfa1ff;
+  --accent-orb-s2-b: #5c289c;
+  --accent-orb-s3-a: #e8c7ff;
+  --accent-orb-s3-b: #995cde;
+  --accent-orb-c1: #b884ff;
+  --accent-orb-c2: #6b38b0;
+  --accent-orb-c3: #d6a6ff;
+  --accent-orb-c4: #8d52d6;
+  --accent-orb-c5: #e6c2ff;
+  --accent-orb-cur-1: #b884ffc7;
+  --accent-orb-cur-2: #e0b8ffc9;
+  --accent-orb-ready-1: #b57effa8;
+  --accent-orb-ready-2: #986ad9b5;
+  --accent-orb-ready-3: #7444ba80;
+  --accent-orb-user-1: #be8affd9;
+  --accent-orb-user-2: #9863dec9;
+  --accent-orb-asst-1: #ebd1ffc9;
+  --accent-orb-asst-2: #b478f0d6;
+  --accent-orb-asst-3: #cc99ff7d;
+  --accent-orb-work-border: #e6d1ffb0;
+  --accent-orb-work-outer: #b478f073;
+  --accent-orb-work-inset: #cc9eff4d;
+}
+
+body[data-accent="coral"] {
+  --talk-neon: #ff9e7d;
+  --listener-mint: #ff6b8b;
+  --accent-swatch-ring: #ff9e7d;
+  --accent-bg-glow-1: #421825;
+  --accent-bg-glow-2: #4a1c29;
+  --accent-bg-glow-3: #36121d;
+  --accent-bg-base-1: #0e0608;
+  --accent-bg-base-2: #16090d;
+  --accent-bg-base-3: #0a0406;
+  --accent-cloud-1-inner: #ff6b8b1f;
+  --accent-cloud-1-mid: #d64e6c12;
+  --accent-cloud-2-inner: #f05e7824;
+  --accent-cloud-2-mid: #ad354b14;
+  --accent-cloud-3-inner: #ff9e7d1a;
+  --accent-cloud-3-mid: #ff758f10;
+  --accent-stage-glow-1: #f05e7852;
+  --accent-stage-glow-2: #ad354b26;
+  --accent-orb-halo-1: #ff9eb29c;
+  --accent-orb-halo-2: #e04a689e;
+  --accent-orb-halo-3: #b84c6088;
+  --accent-orb-orbit-border: #ffc7d242;
+  --accent-orb-orbit-inset: #ff84841f;
+  --accent-orb-orbit-outer: #ff758f1f;
+  --accent-orb-spec: #ffd9e0;
+  --accent-orb-s1-a: #ffc2cc;
+  --accent-orb-s1-b: #cc4a62;
+  --accent-orb-s2-a: #ffa1b4;
+  --accent-orb-s2-b: #9c283e;
+  --accent-orb-s3-a: #ffd1bd;
+  --accent-orb-s3-b: #de5c6e;
+  --accent-orb-c1: #ff758f;
+  --accent-orb-c2: #b0384e;
+  --accent-orb-c3: #ff9e7d;
+  --accent-orb-c4: #d6526b;
+  --accent-orb-c5: #ffbfb0;
+  --accent-orb-cur-1: #ff758fc7;
+  --accent-orb-cur-2: #ffb39cc9;
+  --accent-orb-ready-1: #ff7894a8;
+  --accent-orb-ready-2: #d96a80b5;
+  --accent-orb-ready-3: #ba445a80;
+  --accent-orb-user-1: #ff829cd9;
+  --accent-orb-user-2: #de637ac9;
+  --accent-orb-asst-1: #ffd1c2c9;
+  --accent-orb-asst-2: #f0788ed6;
+  --accent-orb-asst-3: #ff99a87d;
+  --accent-orb-work-border: #ffd1d9b0;
+  --accent-orb-work-outer: #f0788e73;
+  --accent-orb-work-inset: #ff9ead4d;
+}
+
+body[data-accent="mono"] {
+  --talk-neon: #ffffff;
+  --listener-mint: #cfd8e3;
+  --accent-swatch-ring: #ffffff;
+  --accent-bg-glow-1: #242830;
+  --accent-bg-glow-2: #2a2f38;
+  --accent-bg-glow-3: #1b1f26;
+  --accent-bg-base-1: #07080a;
+  --accent-bg-base-2: #0c0e12;
+  --accent-bg-base-3: #050608;
+  --accent-cloud-1-inner: #dce3ed1a;
+  --accent-cloud-1-mid: #aeb8c70f;
+  --accent-cloud-2-inner: #cfd8e61e;
+  --accent-cloud-2-mid: #8e98a812;
+  --accent-cloud-3-inner: #ffffff14;
+  --accent-cloud-3-mid: #d6dee80d;
+  --accent-stage-glow-1: #d6dee83d;
+  --accent-stage-glow-2: #9ba5b51f;
+  --accent-orb-halo-1: #ffffff80;
+  --accent-orb-halo-2: #b8c2d188;
+  --accent-orb-halo-3: #8c96a678;
+  --accent-orb-orbit-border: #ffffff40;
+  --accent-orb-orbit-inset: #e4eaf21f;
+  --accent-orb-orbit-outer: #dde4ee1f;
+  --accent-orb-spec: #ffffff;
+  --accent-orb-s1-a: #f0f4f8;
+  --accent-orb-s1-b: #98a2b0;
+  --accent-orb-s2-a: #dce2ea;
+  --accent-orb-s2-b: #68717d;
+  --accent-orb-s3-a: #ffffff;
+  --accent-orb-s3-b: #aeb8c4;
+  --accent-orb-c1: #e4eaf2;
+  --accent-orb-c2: #7b8491;
+  --accent-orb-c3: #ffffff;
+  --accent-orb-c4: #a8b2bf;
+  --accent-orb-c5: #eef2f7;
+  --accent-orb-cur-1: #ffffffb8;
+  --accent-orb-cur-2: #d6dee8bf;
+  --accent-orb-ready-1: #e4eaf29c;
+  --accent-orb-ready-2: #b8c2cfa8;
+  --accent-orb-ready-3: #8c96a678;
+  --accent-orb-user-1: #edf2f7cc;
+  --accent-orb-user-2: #bcc6d4bd;
+  --accent-orb-asst-1: #ffffffc9;
+  --accent-orb-asst-2: #d6dee8cc;
+  --accent-orb-asst-3: #edf2f778;
+  --accent-orb-work-border: #ffffffab;
+  --accent-orb-work-outer: #d6dee86b;
+  --accent-orb-work-inset: #ffffff45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --waveform-cloud-opacity: 0.32;
+  --waveform-cloud-scale: 1;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 15% 8%, var(--accent-bg-glow-1) 0, transparent 35%),
+    radial-gradient(circle at 88% 28%, var(--accent-bg-glow-2) 0, transparent 40%),
+    radial-gradient(circle at 50% 72%, var(--accent-bg-glow-3) 0, transparent 48%),
+    linear-gradient(155deg, var(--accent-bg-base-1) 0%, var(--accent-bg-base-2) 54%, var(--accent-bg-base-3) 100%);
+}
+
+.waveform-atmosphere {
+  position: fixed;
+  inset: -10vh -10vw;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(var(--waveform-cloud-scale));
+  transform-origin: center;
+  transition:
+    opacity 800ms ease,
+    transform 800ms ease;
+}
+
+body[data-visualizer="waveform"] .waveform-atmosphere {
+  opacity: var(--waveform-cloud-opacity);
+}
+
+body[data-talk-state="listening"],
+body[data-talk-state="user"] {
+  --waveform-cloud-opacity: 0.46;
+  --waveform-cloud-scale: 1.03;
+}
+
+body[data-talk-state="working"] {
+  --waveform-cloud-opacity: 0.42;
+  --waveform-cloud-scale: 1.05;
+}
+
+body[data-talk-state="assistant"] {
+  --waveform-cloud-opacity: 0.58;
+  --waveform-cloud-scale: 1.08;
+}
+
+body[data-talk-state="muted"],
+body[data-talk-state="ended"],
+body[data-talk-state="error"] {
+  --waveform-cloud-opacity: 0.16;
+  --waveform-cloud-scale: 0.98;
+}
+
+.waveform-cloud {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.waveform-cloud-mint {
+  top: -8%;
+  left: -12%;
+  width: min(100vw, 46rem);
+  height: min(82vh, 42rem);
+  background: radial-gradient(ellipse, var(--accent-cloud-1-inner) 0%, var(--accent-cloud-1-mid) 37%, transparent 72%);
+  animation: waveform-cloud-drift-mint 26s ease-in-out infinite alternate;
+}
+
+.waveform-cloud-emerald {
+  top: 19%;
+  right: -18%;
+  width: min(110vw, 52rem);
+  height: min(90vh, 46rem);
+  background: radial-gradient(ellipse, var(--accent-cloud-2-inner) 0%, var(--accent-cloud-2-mid) 40%, transparent 74%);
+  animation: waveform-cloud-drift-emerald 34s ease-in-out infinite alternate;
+}
+
+.waveform-cloud-lime {
+  bottom: -24%;
+  left: 7%;
+  width: min(105vw, 50rem);
+  height: min(76vh, 40rem);
+  background: radial-gradient(ellipse, var(--accent-cloud-3-inner) 0%, var(--accent-cloud-3-mid) 42%, transparent 76%);
+  animation: waveform-cloud-drift-lime 42s ease-in-out infinite alternate;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(38rem, 100%);
+  min-width: 0;
+  min-height: 100vh;
+  padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.voice-stage {
+  width: 100%;
+  min-height: calc(100dvh - max(2rem, env(safe-area-inset-top)) - 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.4rem;
+  padding-top: clamp(3.5rem, 9vh, 6rem);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.diagnostics-link {
+  color: #bdcec5;
+  font-size: 0.85rem;
+  text-underline-offset: 0.2em;
+}
+
+.visualizer-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(15rem, 68vw, 20rem);
+  margin: 0.35rem 0 0.15rem;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.visualizer-stage::before {
+  content: "";
+  position: absolute;
+  inset: 21% 3%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--accent-stage-glow-1) 0, var(--accent-stage-glow-2) 42%, transparent 72%);
+  filter: blur(1.35rem);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.visualizer-stage[data-visualizer="waveform"]::before {
+  opacity: 0.3;
+}
+
+.visualizer-stage > * {
+  grid-area: 1 / 1;
+}
+
+.waveform {
+  width: min(34rem, 100%);
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.orb {
+  --orb-scale: 1;
+  --orb-core-scale: 1;
+  --orb-glow-opacity: 0.52;
+  position: relative;
+  width: clamp(15rem, 68vw, 20rem);
+  aspect-ratio: 1;
+  margin: 0;
+  isolation: isolate;
+  transform: scale(var(--orb-scale));
+  transition: transform 90ms linear;
+  will-change: transform;
+}
+
+.orb > span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orb-halo {
+  inset: -17%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 35% 32%, var(--accent-orb-halo-1), transparent 35%),
+    radial-gradient(circle at 69% 68%, var(--accent-orb-halo-2), transparent 38%),
+    radial-gradient(circle, var(--accent-orb-halo-3), transparent 66%);
+  filter: blur(1.45rem);
+  opacity: var(--orb-glow-opacity);
+  transform: scale(var(--orb-core-scale));
+  transition: opacity 120ms linear;
+  animation: halo-breathe 4.8s ease-in-out infinite;
+}
+
+.orb-orbit {
+  inset: -7%;
+  z-index: -1;
+  border: 1px solid var(--accent-orb-orbit-border);
+  box-shadow:
+    inset 0 0 1.2rem var(--accent-orb-orbit-inset),
+    0 0 1.2rem var(--accent-orb-orbit-outer);
+  animation: orbit-pulse 5s ease-in-out infinite;
+}
+
+.orb-surface {
+  inset: 2%;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 24% 18%, #ffffff 0 3%, var(--accent-orb-spec) 7%, transparent 28%),
+    radial-gradient(circle at 78% 22%, var(--accent-orb-s1-a) 0, var(--accent-orb-s1-b) 27%, transparent 52%),
+    radial-gradient(circle at 23% 76%, var(--accent-orb-s2-a) 0, var(--accent-orb-s2-b) 31%, transparent 55%),
+    radial-gradient(circle at 76% 74%, var(--accent-orb-s3-a) 0, var(--accent-orb-s3-b) 24%, transparent 52%),
+    conic-gradient(
+      from 210deg,
+      var(--accent-orb-c1),
+      var(--accent-orb-c2),
+      var(--accent-orb-c3),
+      var(--accent-orb-c4),
+      var(--accent-orb-c5),
+      var(--accent-orb-c1)
+    );
+  box-shadow:
+    inset 0 0 2rem #fff7,
+    inset -1.2rem -1.3rem 2.2rem #21104799,
+    0 0 1px #fff;
+  transform: scale(var(--orb-core-scale));
+  filter: saturate(1.15) contrast(1.08);
+  animation: surface-drift 9s ease-in-out infinite alternate;
+  will-change: transform, filter;
+}
+
+.orb-current {
+  inset: 7%;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 30% 38%, #eeffffd9 0 4%, transparent 29%),
+    conic-gradient(
+      from 35deg,
+      transparent 0 10%,
+      var(--accent-orb-cur-1) 18%,
+      transparent 34% 48%,
+      var(--accent-orb-cur-2) 61%,
+      transparent 75% 100%
+    );
+  mix-blend-mode: screen;
+  filter: blur(0.62rem);
+  opacity: 0.78;
+  transform: rotate(-15deg) scale(var(--orb-core-scale));
+  animation: current-spin 7.5s linear infinite;
+}
+
+.orb-glass {
+  inset: 2%;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 31% 22%, #ffffffc9 0 2%, #ffffff38 10%, transparent 31%),
+    radial-gradient(circle at 53% 58%, transparent 47%, #0704146b 80%, #05030ca8 100%);
+  box-shadow:
+    inset 0.45rem 0.55rem 1rem #ffffff28,
+    inset -0.65rem -0.8rem 1.45rem #0903148c,
+    0 0 0 1px #ffffff38;
+}
+
+.orb[data-state="ready"] .orb-halo,
+.orb[data-state="listening"] .orb-halo {
+  background:
+    radial-gradient(circle at 34% 34%, var(--accent-orb-ready-1), transparent 36%),
+    radial-gradient(circle at 70% 66%, var(--accent-orb-ready-2), transparent 42%),
+    radial-gradient(circle, var(--accent-orb-ready-3), transparent 68%);
+}
+
+.orb[data-state="user"] .orb-halo {
+  background:
+    radial-gradient(circle at 35% 35%, var(--accent-orb-user-1), transparent 37%),
+    radial-gradient(circle at 70% 68%, var(--accent-orb-user-2), transparent 43%);
+}
+
+.orb[data-state="assistant"] .orb-halo {
+  background:
+    radial-gradient(circle at 32% 28%, var(--accent-orb-asst-1), transparent 38%),
+    radial-gradient(circle at 71% 70%, var(--accent-orb-asst-2), transparent 45%),
+    radial-gradient(circle, var(--accent-orb-asst-3), transparent 69%);
+}
+
+.orb[data-state="working"] .orb-orbit {
+  border-color: var(--accent-orb-work-border);
+  box-shadow:
+    0 0 2rem var(--accent-orb-work-outer),
+    inset 0 0 1.4rem var(--accent-orb-work-inset);
+  animation: working-orbit 1.35s ease-in-out infinite;
+}
+
+.orb[data-state="working"] .orb-current {
+  animation-duration: 2.4s;
+  opacity: 1;
+}
+
+.orb[data-state="muted"] {
+  filter: grayscale(0.55) saturate(0.65);
+  opacity: 0.76;
+}
+
+.orb[data-state="ended"],
+.orb[data-state="error"] {
+  filter: grayscale(0.78) saturate(0.5);
+  opacity: 0.64;
+}
+
+@keyframes surface-drift {
+  0% {
+    transform: rotate(-7deg) scale(var(--orb-core-scale));
+    filter: saturate(1.1) hue-rotate(-5deg);
+  }
+  55% {
+    transform: rotate(5deg) scale(var(--orb-core-scale));
+    filter: saturate(1.3) hue-rotate(10deg);
+  }
+  100% {
+    transform: rotate(-2deg) scale(var(--orb-core-scale));
+    filter: saturate(1.18) hue-rotate(-9deg);
+  }
+}
+
+@keyframes waveform-cloud-drift-mint {
+  from {
+    transform: translate3d(-4%, -3%, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(19%, 13%, 0) scale(1.1);
+  }
+}
+
+@keyframes waveform-cloud-drift-emerald {
+  from {
+    transform: translate3d(8%, -8%, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(-20%, 16%, 0) scale(0.94);
+  }
+}
+
+@keyframes waveform-cloud-drift-lime {
+  from {
+    transform: translate3d(-10%, 8%, 0) scale(0.92);
+  }
+  to {
+    transform: translate3d(18%, -17%, 0) scale(1.12);
+  }
+}
+
+@keyframes current-spin {
+  to {
+    transform: rotate(345deg) scale(var(--orb-core-scale));
+  }
+}
+
+@keyframes halo-breathe {
+  50% {
+    opacity: 0.72;
+    transform: scale(1.055);
+  }
+}
+
+@keyframes orbit-pulse {
+  50% {
+    transform: scale(1.035);
+    opacity: 0.68;
+  }
+}
+@keyframes working-orbit {
+  50% {
+    transform: scale(1.1);
+    opacity: 0.38;
+  }
+}
+
+.settings-options {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(8rem, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.75rem 0.7rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.settings-options label {
+  font-weight: 720;
+}
+select {
+  width: 100%;
+  border: 1px solid #ffffff20;
+  border-radius: 0.75rem;
+  padding: 0.62rem 2rem 0.62rem 0.75rem;
+  color: #fff;
+  background: #292538;
+  font: inherit;
+  font-weight: 650;
+}
+
+.controls {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0.1rem 0;
+}
+
+.accent-picker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid #ffffff16;
+  background: #13131dbb;
+  backdrop-filter: blur(0.75rem);
+  box-shadow: inset 0 1px #ffffff0d;
+}
+
+.accent-swatch {
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff26;
+  background: var(--swatch-color, #68f59d);
+  box-shadow: none;
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    transform 150ms ease,
+    opacity 150ms ease,
+    box-shadow 150ms ease,
+    border-color 150ms ease;
+}
+
+.accent-swatch:hover {
+  opacity: 0.96;
+  transform: scale(1.1);
+}
+
+.accent-swatch[aria-checked="true"] {
+  opacity: 1;
+  border-color: #ffffff;
+  transform: scale(1.14);
+  box-shadow:
+    0 0 0 2px #09090f,
+    0 0 0 3.5px var(--accent-swatch-ring),
+    0 0 0.75rem var(--accent-swatch-ring);
+}
+
+.accent-swatch:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.accent-swatch[data-accent-option="green"] {
+  --swatch-color: #68f59d;
+}
+
+.accent-swatch[data-accent-option="cyan"] {
+  --swatch-color: #4ce8ff;
+}
+
+.accent-swatch[data-accent-option="amber"] {
+  --swatch-color: #ffbe4f;
+}
+
+.accent-swatch[data-accent-option="violet"] {
+  --swatch-color: #b884ff;
+}
+
+.accent-swatch[data-accent-option="coral"] {
+  --swatch-color: #ff758f;
+}
+
+.accent-swatch[data-accent-option="mono"] {
+  --swatch-color: #eef2f7;
+}
+
+.mic-button,
+.close-button {
+  width: 3.35rem;
+  height: 3.35rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #ffffff22;
+  background: #1b1b27cc;
+  box-shadow:
+    inset 0 1px #ffffff12,
+    0 0.55rem 1.4rem #0005;
+}
+.mic-button svg,
+.close-button svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: #f2eff8;
+}
+.close-button {
+  background: #392129d9;
+  border-color: #ff8da33d;
+}
+.close-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.mic-button[data-muted="true"] {
+  background: #552235;
+}
+.mic-button[data-muted="true"] svg {
+  opacity: 0.55;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.82rem 1.15rem;
+  font: inherit;
+  font-weight: 750;
+  background: linear-gradient(135deg, #7659ec, #9b67f6);
+  color: white;
+  box-shadow: 0 0.35rem 1rem #5136a933;
+}
+
+button:disabled {
+  opacity: 0.38;
+  box-shadow: none;
+}
+
+.secondary {
+  background: #343044;
+}
+
+.danger {
+  background: #98364e;
+}
+
+.card,
+details {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #3b3551;
+  border-radius: 1rem;
+  background: #13131ddd;
+  box-shadow:
+    inset 0 1px #ffffff0c,
+    0 0.75rem 2rem #0003;
+  backdrop-filter: blur(1rem);
+}
+
+.card {
+  padding: 1rem;
+}
+
+details > summary {
+  padding: 0.95rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::before {
+  content: "›";
+  margin-right: 0.5rem;
+  color: #a99af5;
+  transform: rotate(0deg);
+  transition: transform 160ms ease;
+}
+
+details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.transcript-panel > summary {
+  justify-content: flex-start;
+}
+
+.count {
+  min-width: 1.65rem;
+  padding: 0.12rem 0.45rem;
+  margin-left: auto;
+  border-radius: 999px;
+  color: #d8d1eb;
+  background: #302a40;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+#transcript {
+  max-height: 36vh;
+  overflow: auto;
+  padding: 0 1rem 1rem;
+}
+
+.empty-state {
+  margin: 0;
+  color: #91899f;
+  font-size: 0.9rem;
+}
+
+.line {
+  margin: 0 0 0.72rem;
+  line-height: 1.45;
+}
+
+.line:last-child {
+  margin-bottom: 0;
+}
+
+.line b {
+  color: #b4a3ff;
+}
+
+.diagnostics-panel {
+  margin-top: auto;
+}
+.diagnostics-panel > :not(summary) {
+  margin-right: 1rem;
+  margin-left: 1rem;
+}
+
+.diagnostics-panel > button {
+  margin-bottom: 1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #c9c1dd;
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .orb > span,
+  .waveform-atmosphere,
+  .waveform-cloud,
+  .visualizer-stage::before,
+  .accent-swatch,
+  details > summary::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 25rem) {
+  .settings-options {
+    grid-template-columns: 1fr auto;
+  }
+  .settings-options label {
+    grid-column: 1 / -1;
+  }
+}

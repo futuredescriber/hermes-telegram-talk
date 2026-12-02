@@ -1,0 +1,94 @@
+# Telegram Talk for Hermes: copy to config.toml (repo root, or point TALK_CONFIG at it) and edit.
+# No secrets and no ids live here. From the environment:
+#   TALK_OWNER_ID           numeric Telegram user id of the only person allowed in
+#   TELEGRAM_BOT_TOKEN      the bot whose chat gets the Talk menu button
+#   API_SERVER_KEY          Hermes api_server key
+#   VOICE_TOOLS_OPENAI_KEY  (or OPENAI_API_KEY) for GPT-Live
+#   TALK_PORT               loopback port, default 18790
+#   TALK_CONFIG             path to this file, default <repo>/config.toml
+
+# Public HTTPS URL Telegram opens. The service listens on 127.0.0.1:TALK_PORT only and expects an
+# HTTPS reverse proxy in front (any: Caddy, nginx, Cloudflare Tunnel, a mesh-VPN "serve" feature)
+# forwarding this path to it. The path must be /plugins/telegram-talk/.
+mini_app_url = "https://talk.example.com/plugins/telegram-talk/"
+
+# Replay-guard state (0600 file). Default: $HOME/.hermes/telegram-talk
+# state_dir = "/home/you/.hermes/telegram-talk"
+
+[app]
+# Display names: transcript speaker labels and the voice persona ("You are the voice of …").
+# assistant_name = "Assistant"   # 1-40 chars
+# owner_name = "Owner"
+
+[transcripts]
+# Full call transcripts: one Markdown file per call (YYYY-MM-DD-HHMMSS-talk.md), 0600 in a 0700 dir.
+# Default dir: $HOME/.hermes/telegram-talk/transcripts
+# dir = "/home/you/.hermes/telegram-talk/transcripts"
+# IANA zone for file names, clock times, call titles and the voice's "today is" line.
+# time_zone = "UTC"              # e.g. "Europe/Berlin", "America/New_York"
+
+[auth]
+# Telegram initData freshness and the failed-auth limiter (per client IP).
+max_age_seconds = 300
+future_skew_seconds = 30
+failed_window_ms = 300000
+failed_max_attempts = 10
+# How long one launch token stays valid (2 h). The Mini App renews it via api/refresh well before
+# expiry, so a long call keeps working. A service restart or a second launch still ends the
+# earlier page's authorization.
+talk_token_ttl_ms = 7200000
+
+[hermes]
+# Hermes api_server (loopback).
+base_url = "http://127.0.0.1:8642"
+# Base session id: each call gets its own session `<session_id>-<callId>` (created on first use).
+session_id = "telegram-talk"
+session_title = "Telegram Talk"
+# Model and reasoning effort for call turns, sent per request; unset = the Hermes defaults.
+# Leaving `model` unset lets a provider switch in Hermes move Talk too.
+# model = "your-model"
+# effort = "medium"      # low | medium | high | xhigh | max
+turn_timeout_ms = 180000
+# A turn still running when the call can't wait any longer (turn_timeout_ms, or the call ends) is
+# not aborted: it finishes in the background and the reply is posted to the owner's Telegram chat.
+# Hard cap:
+background_timeout_ms = 900000
+
+[live]
+# OpenAI GPT-Live with client delegation; billed per minute on the API key.
+base_url = "https://api.openai.com/v1"
+model = "gpt-live-1"
+voice = "marin"
+# Appended to the built-in voice persona (src/service/live-session.ts).
+instructions = """
+Keep answers short and match the owner's energy.
+"""
+# Optional: a short paragraph about who the voice talks to. The voice never improvises facts about
+# the owner; this only keeps small talk from sounding like a stranger. It goes to OpenAI with the
+# session, so keep it to what you would say out loud.
+about = """
+"""
+
+[brief]
+# The per-call brief the agent gets as the appended system message on every turn of a call (built
+# once per call, src/service/brief.ts). Always: the voice-turn note and call guidance. When enabled,
+# also an operator-supplied Markdown file and the end of the last few other calls. Defaults shown.
+# enabled = false
+# file = "/home/you/.hermes/telegram-talk/BRIEF.md"   # anything you keep current (by hand or a cron)
+# file_max_chars = 12000
+# stale_after_hours = 36      # past this the brief states the file's age
+# recent_calls = 2            # 0-5 other calls, newest, the end of each
+# recent_call_chars = 1800
+# max_chars = 24000           # whole brief
+
+[wrapup]
+# After a call with at least one spoken turn, one more Hermes turn on the call's session (not
+# spoken): the agent does anything it promised on the call and writes the recap, which is posted to
+# the owner's Telegram chat ("Talk call recap:"). The browser signals the end (api/end); a webview
+# killed without one is wrapped up after idle_minutes with no activity. Defaults shown.
+# enabled = true
+# idle_minutes = 4
+# tail_chars = 3000           # the end of the transcript that rides along with the wrap-up turn
+
+[telegram]
+api_root = "https://api.telegram.org"

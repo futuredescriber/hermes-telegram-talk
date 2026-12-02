@@ -1,0 +1,20 @@
+{
+  "name": "hermes-telegram-talk",
+  "version": "0.1.0",
+  "description": "Owner-only Telegram Mini App voice surface for Hermes Agent.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Justin Thompson (https://github.com/futuredescriber)",
+  "repository": "github:futuredescriber/hermes-telegram-talk",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test 'tests/*.test.ts'",
+    "start": "node src/service/server.ts",
+    "menu": "node src/menu/cli.ts menu",
+    "demo": "node scripts/demo.ts",
+    "check:pii": "node scripts/check-pii.mjs"
+  }
+}

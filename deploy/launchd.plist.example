@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd agent for hermes-telegram-talk (macOS).
+
+    cp deploy/launchd.plist.example ~/Library/LaunchAgents/com.example.telegram-talk.plist
+    # edit the paths below, then:
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.telegram-talk.plist
+    launchctl kickstart -k gui/$(id -u)/com.example.telegram-talk   # restart after a config change
+
+  launchd has no EnvironmentFile, so the job runs a tiny shell wrapper that exports the
+  variables from .env (a copy of .env.example, mode 0600) and then execs node. Secrets
+  never go in this plist or in config.toml. The service listens on 127.0.0.1 only.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.telegram-talk</string>
+
+  <key>WorkingDirectory</key>
+  <string>/path/to/hermes-telegram-talk</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>set -a; . ./.env; set +a; exec node src/service/server.ts</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- launchd's PATH is minimal; point it at the directory holding node >= 24. -->
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>TALK_PORT</key>
+    <string>18790</string>
+    <key>TALK_CONFIG</key>
+    <string>/path/to/hermes-telegram-talk/config.toml</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>Umask</key>
+  <integer>63</integer>
+
+  <key>StandardOutPath</key>
+  <string>/path/to/logs/telegram-talk.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/logs/telegram-talk.err.log</string>
+</dict>
+</plist>

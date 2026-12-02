@@ -1,0 +1,40 @@
+name: hermes-telegram-talk
+version: 0.1.0
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.21.5"
+description: "Owner-only Telegram Mini App voice surface: talk to Hermes by voice, with spoken requests delegated to the api_server."
+author: Justin Thompson (futuredescriber)
+license: MIT
+homepage: https://github.com/futuredescriber/hermes-telegram-talk
+tags: [telegram, voice, mini-app, webrtc]
+# The plugin adds no agent tools, hooks or middleware: it registers the
+# `hermes telegram-talk` CLI command (menu | serve | doctor) and the
+# telegram-talk skill from __init__.py.
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+# Prompted by `hermes plugins install` when unset and saved to the Hermes .env.
+# The Node service reads them from its own environment, never from config.toml.
+requires_env:
+  - name: TALK_OWNER_ID
+    description: "Numeric Telegram user id of the only person allowed to open the Mini App"
+    secret: false
+  - name: TELEGRAM_BOT_TOKEN
+    description: "Telegram bot token (verifies initData signatures, installs the menu button)"
+    url: "https://core.telegram.org/bots/features#botfather"
+    secret: true
+  - name: API_SERVER_KEY
+    description: "Bearer key of the Hermes api_server the service delegates to"
+    secret: true
+  - name: VOICE_TOOLS_OPENAI_KEY
+    description: "OpenAI API key for the voice session; no call can start without it (OPENAI_API_KEY is read as a fallback)"
+    url: "https://platform.openai.com/api-keys"
+    secret: true
+optional_env:
+  - name: TALK_PORT
+    description: "Loopback port for the service (default 18790)"
+    secret: false
+  - name: TALK_CONFIG
+    description: "Path to config.toml (default ./config.toml in the plugin directory)"
+    secret: false
